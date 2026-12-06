@@ -1,0 +1,17 @@
+display_mode = 'borderless'
+width = 0
+height = 0
+render_percent = 100
+fps_cap = 60
+frame_interpolation = false
+vsync = true
+vrr = false
+anisotropic_filtering = 8
+upscaler = 'off'
+upscaler_mode = 'quality'
+upscaler_sharpness = 30
+performance_overlay = true
+keyboard = false
+mouse = false
+language = 1
+volume = 100
