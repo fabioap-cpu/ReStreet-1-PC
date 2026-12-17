@@ -10,7 +10,7 @@ Port experimental de **FIFA Street (Xbox original)** para Windows x64, por recom
 2. Extrai **todo o ZIP** para uma pasta com permissões de escrita. Mantém `compiler` e as DLLs que acompanham os executáveis.
 3. Coloca a tua ISO na pasta `assets`, ou os ficheiros extraídos do disco, incluindo `default.xbe` e a pasta `data`.
 4. Abre `FIFAStreet.exe`. No primeiro arranque, aguarda a preparação local e carrega em **Iniciar** quando terminar.
-5. Usa `FIFAStreetConfig.exe` para configurar os gráficos antes de iniciar o jogo.
+5. Abre **Options → Graphics** no menu principal ou na pausa da partida.
 
 Não é necessário instalar Visual Studio para usar o release: as ferramentas de preparação acompanham o ZIP. Não copies uma `FIFAStreet.dll` de outra versão: o port gera-a a partir da tua cópia.
 
@@ -31,7 +31,10 @@ Outras regiões/revisões não foram validadas. O port verifica o executável en
 - Resoluções selecionáveis até 3840 × 2160, escala de renderização e modos janela, sem bordas e ecrã inteiro.
 - Filtragem anisotrópica, V-Sync e opção de VRR num monitor compatível.
 - Antialiasing/upscaling FSR, DLSS e XeSS. DLSS requer hardware NVIDIA RTX compatível.
-- **F1** abre o configurador. Fecha o jogo antes de guardar/aplicar alterações.
+- Em **Options**, escolhe **Graphics** com A ou Espaço. Usa cima e baixo para percorrer as duas páginas e esquerda e direita para alterar o valor. B ou Backspace regressa à lista anterior.
+- Os ajustes são guardados em `settings.toml`. A escala manual aplica-se com AA temporal desligado. Com AA temporal ativo, o modo de qualidade determina a resolução interna. A nitidez é específica do FSR.
+- **Player Shadows** controla as sombras dinâmicas dos jogadores e **Ball Trail** controla o rasto da bola. A iluminação do campo mantém-se.
+- O jogo carrega as extensões de menu em memória para os ficheiros APT originais da versão USA. Os ficheiros do disco permanecem intactos.
 - **F10** mostra/esconde o indicador de FPS.
 
 FSR foi inicializado e testado numa Radeon RX 6800 XT. DLSS e XeSS estão integrados, mas não foram validados em todas as combinações de GPU/driver. A resolução e a escala alteram a qualidade/carga de renderização, mantendo o ritmo do jogo.
@@ -61,7 +64,7 @@ Menus, carregamento de uma partida, gameplay, controlos e pausa foram exercitado
 
 ## Compilar
 
-Ver [instruções de build e empacotamento](docs/BUILD.md). A integração está em `src`, o configurador em `launcher`, os metadados em `config` e o SDK adaptado em `sdk`.
+Ver [instruções de build e empacotamento](docs/BUILD.md). A integração está em `src`, os menus em `src/game/movie.cpp` e `src/common/graphics.cpp`, os metadados em `config` e o SDK adaptado em `sdk`.
 
 O C++ gerado a partir do jogo fica em `generated` e nunca deve ser publicado. Este projeto não recupera o código-fonte original de FIFA Street.
 

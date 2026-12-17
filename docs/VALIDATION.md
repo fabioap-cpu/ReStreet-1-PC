@@ -1,3 +1,10 @@
+# Validação da versão 0.1.1
+
+- Testes locais com a edição USA e um perfil separado. O menu principal e a pausa carregaram as páginas gráficas APT. Foram exercitados a seleção individual, o regresso à lista e a retoma da partida.
+- Na compilação final, o teste voltou a abrir as opções e guardou a escala de 200% e a filtragem 16x. O processo terminou com código 0.
+- FSR e XeSS inicializaram numa Radeon RX 6800 XT. DLSS não foi validado nesta GPU.
+- Os testes experimentais de tempo variável ficaram fora da versão distribuída. A versão mantém o limite original de 60 FPS.
+
 # Validação da versão 0.1.0
 
 Testes em 6 de dezembro de 2026, Windows 11, Ryzen 7 5800X3D, RX 6800 XT e 16 GB de RAM.

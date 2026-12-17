@@ -1,4 +1,5 @@
 #include "common/keyboard.h"
+#include "common/graphics.h"
 #include <atomic>
 #include <algorithm>
 #define WIN32_LEAN_AND_MEAN
@@ -51,5 +52,6 @@ void KeyboardPad(int port, input::Pad& pad) {
     int y=int(Down('W'))-int(Down('S'));
     if (Down('D') || Down('A')) pad.lx=int16_t(x*32767);
     if (Down('W') || Down('S')) pad.ly=int16_t(y*32767);
+    GraphicsInput(pad);
 }
 }

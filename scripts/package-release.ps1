@@ -1,5 +1,5 @@
 param(
- [string]$Version='0.1.0',
+ [string]$Version='0.1.1',
  [string]$BuildDirectory='out/build/release',
  [string]$VendorDirectory='third_party',
  [string]$OutputDirectory='dist'
@@ -16,7 +16,7 @@ $stage=Join-Path $output $name
 $zip=Join-Path $output ($name+'.zip')
 if((Test-Path -LiteralPath $stage)-or(Test-Path -LiteralPath $zip)){throw 'Destination already exists; choose a fresh version/output directory.'}
 function Require([string]$path){if(-not(Test-Path -LiteralPath $path -PathType Leaf)){throw ('Missing release input: '+$path)}}
-foreach($file in @('FIFAStreet.exe','FIFAStreetConfig.exe','compiler\clang.exe','compiler\lld-link.exe','compiler\xbe_recomp.exe','compiler\FIFAStreet.lib','compiler\LLVM-LICENSE.txt')){Require (Join-Path $build $file)}
+foreach($file in @('FIFAStreet.exe','compiler\clang.exe','compiler\lld-link.exe','compiler\xbe_recomp.exe','compiler\FIFAStreet.lib','compiler\LLVM-LICENSE.txt')){Require (Join-Path $build $file)}
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 Require $vswhere
 $vs=& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
@@ -38,7 +38,7 @@ $notices=@{
 }
 foreach($file in @($vendorFiles.Keys)+@($notices.Keys)){Require (Join-Path $vendor $file)}
 New-Item -ItemType Directory -Path $stage,(Join-Path $stage 'compiler'),(Join-Path $stage 'assets'),(Join-Path $stage 'licenses') -Force | Out-Null
-foreach($file in @('FIFAStreet.exe','FIFAStreetConfig.exe')){Copy-Item -LiteralPath (Join-Path $build $file) -Destination (Join-Path $stage $file)}
+foreach($file in @('FIFAStreet.exe')){Copy-Item -LiteralPath (Join-Path $build $file) -Destination (Join-Path $stage $file)}
 # Deliberate allowlist. FIFAStreet.dll and compiler/work are game-derived and never copied.
 foreach($file in @('clang.exe','lld-link.exe','xbe_recomp.exe','FIFAStreet.lib','LLVM-LICENSE.txt')){Copy-Item -LiteralPath (Join-Path $build ('compiler\'+$file)) -Destination (Join-Path $stage ('compiler\'+$file))}
 foreach($folder in @('config','include','xdk')){Copy-Item -LiteralPath (Join-Path $build ('compiler\'+$folder)) -Destination (Join-Path $stage ('compiler\'+$folder)) -Recurse}

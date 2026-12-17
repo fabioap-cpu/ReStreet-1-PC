@@ -58,7 +58,7 @@ for name,data in entries:
         if re.search(r'(?i)[a-z]:/Users/[^/\r\n]+',normalized):errors.append(name+': private user directory')
 if a.kind=='release':
     names={n for n,_ in entries}
-    for needed in ['FIFAStreet.exe','FIFAStreetConfig.exe','compiler/clang.exe','compiler/lld-link.exe','compiler/xbe_recomp.exe','compiler/FIFAStreet.lib','compiler/config/game.toml','settings.toml','LICENSE.txt','NOTICE.md']:
+    for needed in ['FIFAStreet.exe','compiler/clang.exe','compiler/lld-link.exe','compiler/xbe_recomp.exe','compiler/FIFAStreet.lib','compiler/config/game.toml','settings.toml','LICENSE.txt','NOTICE.md']:
         if needed not in names:errors.append(needed+': required file missing')
     for name,data in entries:
         if name=='settings.toml':

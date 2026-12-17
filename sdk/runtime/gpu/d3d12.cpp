@@ -1117,6 +1117,7 @@ void D3D12Backend::ReleaseTarget(std::unordered_map<uint64_t, Target>::iterator 
     (it->second.depth ? free_dsv_ : free_rtv_).push_back(it->second.view);
     CurrentFrame().garbage.push_back(it->second.res);
     if (it->second.fb) CurrentFrame().garbage.push_back(it->second.fb);
+    if (main_ds_ == &it->second) main_ds_ = nullptr;
     targets_.erase(it);
 }
 
@@ -3241,7 +3242,7 @@ void D3D12Backend::Present(const Surface& front) {
         }
         mv_dumped++;
     }
-    if (t && UpActive() && main_ds_ && IsMain(t) && DepthToR32(*main_ds_, depth32_))
+    if (t && UpActive() && main_ds_ && mv_.res && mask_.res && IsMain(t) && DepthToR32(*main_ds_, depth32_))
         if (Target* o = Upscale(*t, depth32_, mv_, mask_, jit_x_, jit_y_, 1.0f)) shown = o;
     uint32_t bi = swap_->GetCurrentBackBufferIndex();
     DrawFrame(shown, bi);
@@ -3503,11 +3504,23 @@ void D3D12Backend::PresentHeld() {
 }
 
 void D3D12Backend::ApplySettings() {
+    // A failed provider must not leave the menu at a reduced render size or
+    // prevent the next provider from initialising.
+    if (up_failed_) {
+        if (up_key_.starts_with(app::Get().upscaler + " ")) {
+            app::Get().upscaler = "off";
+            app::Save();
+        }
+        up_key_.clear();
+        up_failed_ = false;
+    }
     float want = app::RenderScale(guest_h_);
     bool remake = ext_ && ext_->Settings();
     if (std::fabs(want - scale_) > 1e-4f || remake) {
         Flush();
         for (auto& [key, tg] : targets_) (tg.depth ? free_dsv_ : free_rtv_).push_back(tg.view);
+        main_ds_ = draw_rt_ = draw_ds_ = nullptr;
+        aux_frame_ = ~0ull;
         targets_.clear();
         scale_ = want;
         if (ext_) ext_->Reset(*this);

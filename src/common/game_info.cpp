@@ -1,4 +1,5 @@
 #include "app/app.h"
+#include "common/graphics.h"
 #include "common/keyboard.h"
 #include "common/performance.h"
 
@@ -13,7 +14,10 @@ const app::GameInfo app::kGame = {
     .missing = L"Put the game in the assets folder: its disc image (.iso), or default.xbe with its folders beside it.",
     .release = L"USA, NTSC-U",
     .images = {{"default.xbe", "FIFAStreet"}},  // each recompiled xbe and its exe, for title launches
-    .options = {{"performance_overlay", &fs1::showPerformance, nullptr}},                        // game settings kept in the settings file
+    .options = {{"performance_overlay", &fs1::showPerformance, nullptr},
+                {"fs1_projective_shadows", &fs1::projective, nullptr},
+                {"fs1_overhead_shadows", &fs1::overhead, nullptr},
+                {"fs1_ball_trail", &fs1::ballTrail, nullptr}},                        // game settings kept in the settings file
     .load = fs1::PerformanceLoad,                      // reads more from the settings file's toml::table
     .save = nullptr,                      // writes more into it
     .init = fs1::PerformanceInit,                      // after the settings load, before the window and boot

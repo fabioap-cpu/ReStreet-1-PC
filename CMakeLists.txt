@@ -1,7 +1,7 @@
 # FIFA Street (original Xbox), statically recompiled
 
 cmake_minimum_required(VERSION 3.25)
-project(ReStreet1PC VERSION 0.1.0 LANGUAGES C CXX)
+project(ReStreet1PC VERSION 0.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -46,7 +46,3 @@ add_custom_command(TARGET FIFAStreet POST_BUILD
         ${CMAKE_CURRENT_SOURCE_DIR}/third_party/ffx/bin/amd_fidelityfx_upscaler_dx12.dll
         ${CMAKE_CURRENT_SOURCE_DIR}/third_party/xess/bin/libxess.dll
         $<TARGET_FILE_DIR:FIFAStreet>)
-add_executable(FIFAStreetConfig WIN32 launcher/main.cpp)
-target_link_libraries(FIFAStreetConfig PRIVATE tomlplusplus::tomlplusplus comctl32 shell32 dxgi user32 gdi32)
-target_compile_definitions(FIFAStreetConfig PRIVATE _CRT_SECURE_NO_WARNINGS)
-target_link_options(FIFAStreetConfig PRIVATE -fuse-ld=lld)
